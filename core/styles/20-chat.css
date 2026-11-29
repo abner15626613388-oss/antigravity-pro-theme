@@ -1,0 +1,494 @@
+/* ============================================================================
+ * 20-chat.css — Linear Minimal Chat Bubbles, Markdown Typography & Code Blocks
+ *
+ * 设计准则：
+ * - 用户气泡摒弃双层套娃与臃肿大圆球，采用 8px 几何圆角 + 1px 发丝冷石板边
+ * - 正文收敛至 14.5px 精密字号 + 1.66 舒适行高，告别桌面端“傻大粗”排版
+ * - 行内代码采用 Linear 文档级 1px 微边框键帽质感；多行代码块采用冷石板顶栏与细边卡片
+ * ============================================================================ */
+
+html, body {
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.surface-glass,
+.agy-fastpick.surface-glass,
+.quick-input-widget.surface-glass,
+.agy-user-bubble {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ----------------------------------------------------------------------------
+ * 1. 用户消息气泡（User Message Bubble）
+ * ---------------------------------------------------------------------------- */
+.agy-user-bubble-frame {
+  padding: 0 !important;
+  background: transparent !important;
+  border-radius: var(--isdou-radius-md) !important;
+  box-shadow: none !important;
+}
+
+[data-testid="user-message-bubble"],
+.agy-user-bubble {
+  background-color: var(--isdou-user-bubble-bg) !important;
+  border: 1px solid var(--isdou-user-bubble-border) !important;
+  border-radius: var(--isdou-radius-md) !important;
+  padding: 8px 13px !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+  color: var(--isdou-user-bubble-fg) !important;
+}
+
+[data-testid="user-message-content"] {
+  padding: 0 !important;
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  font-weight: 430 !important;
+  line-height: 1.58 !important;
+  letter-spacing: -0.008em !important;
+  color: var(--isdou-user-bubble-fg) !important;
+}
+
+/* ----------------------------------------------------------------------------
+ * 2. AI 助手 Markdown 正文排版（Linear Docs 精密阅读比例）
+ * ---------------------------------------------------------------------------- */
+[data-markdown-root] {
+  font-family: var(--font-sans) !important;
+  font-size: 14.5px !important;
+  line-height: 1.68 !important;
+  letter-spacing: -0.008em !important;
+  color: var(--isdou-fg-primary) !important;
+}
+
+[data-markdown-root] :is(p, li) {
+  line-height: 1.68 !important;
+}
+
+[data-markdown-root] :is(strong, b) {
+  font-weight: 600 !important;
+  color: var(--isdou-fg-primary) !important;
+}
+
+[data-markdown-root] h1 {
+  font-size: 19px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.35 !important;
+}
+
+[data-markdown-root] h2 {
+  font-size: 16.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.016em !important;
+  line-height: 1.4 !important;
+}
+
+[data-markdown-root] h3 {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.014em !important;
+  line-height: 1.45 !important;
+}
+
+[data-markdown-root] h4 {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* 引用块与分隔线 */
+[data-markdown-root] blockquote {
+  margin: 8px 0 !important;
+  padding: 2px 0 2px 12px !important;
+  border-left: 2px solid var(--isdou-code-border) !important;
+  color: var(--isdou-fg-secondary) !important;
+}
+
+[data-markdown-root] hr {
+  border: none !important;
+  border-top: 1px solid var(--isdou-sidebar-divider) !important;
+  margin: 14px 0 !important;
+}
+
+/* 文件/上下文引用药丸（inline-pill） */
+[data-markdown-root] .inline-pill {
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  padding: 1px 6px !important;
+  border-radius: 5px !important;
+  background-color: var(--isdou-pill-bg) !important;
+  color: var(--isdou-pill-fg) !important;
+  transition: background-color 110ms ease !important;
+}
+
+[data-markdown-root] .inline-pill:hover {
+  background-color: var(--isdou-pill-hover-bg) !important;
+}
+
+/* ----------------------------------------------------------------------------
+ * 3. 行内代码与多行代码块（Inline Code & Fenced Code Blocks）
+ * ---------------------------------------------------------------------------- */
+code, pre, kbd, samp, .font-mono, [class*="language-"], .monaco-editor, .xterm {
+  font-family: var(--font-mono) !important;
+}
+
+/* 行内代码：Linear 标志性 1px 细边精密微标签 */
+[data-markdown-root] code:not(pre code) {
+  font-family: var(--font-mono) !important;
+  font-size: 12.5px !important;
+  font-weight: 450 !important;
+  padding: 1.5px 5.5px !important;
+  margin: 0 1px !important;
+  border-radius: 5px !important;
+  background-color: var(--isdou-inline-code-bg) !important;
+  border: 1px solid var(--isdou-inline-code-border) !important;
+  color: var(--isdou-inline-code-fg) !important;
+}
+
+/* 多行代码块容器（仅最外层包裹画 1px 细边，彻底杜绝内外双层边框） */
+[data-markdown-root] div:has(> pre):not(div:has(> div > pre) > div),
+[data-markdown-root] div:has(> div > pre) {
+  border-radius: var(--isdou-radius-md) !important;
+  border: 1px solid var(--isdou-code-border) !important;
+  background-color: var(--isdou-code-bg) !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+[data-markdown-root] div:has(> div > pre) > div:has(> pre) {
+  border: none !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+}
+
+/* 代码块顶部语言与复制按钮栏 */
+[data-markdown-root] div:has(> pre) > div:first-child:not(:only-child),
+[data-markdown-root] div:has(> div > pre) > div:first-child:not(:only-child) {
+  background-color: var(--isdou-code-header-bg) !important;
+  border-bottom: 1px solid var(--isdou-code-border) !important;
+  padding-top: 5px !important;
+  padding-bottom: 5px !important;
+  font-family: var(--font-mono) !important;
+  font-size: 11.5px !important;
+  color: var(--isdou-fg-muted) !important;
+}
+
+/* 纯独立 pre 节点兜底（无外层 wrapper 时） */
+[data-markdown-root] > pre:not(:has(> .md-code-surface)) {
+  border-radius: var(--isdou-radius-md) !important;
+  border: 1px solid var(--isdou-code-border) !important;
+  background-color: var(--isdou-code-bg) !important;
+  padding: 12px 14px !important;
+}
+
+[data-markdown-root] pre {
+  background-color: var(--isdou-code-bg) !important;
+  font-size: 12.75px !important;
+  line-height: 1.62 !important;
+  tab-size: 2 !important;
+}
+
+[data-markdown-root] pre:has(> .md-code-surface) {
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+[data-markdown-root] pre > .md-code-surface {
+  margin: 0 !important;
+  border: 1px solid var(--isdou-code-border) !important;
+  border-radius: var(--isdou-radius-md) !important;
+  background-color: var(--isdou-code-bg) !important;
+}
+
+[data-markdown-root] pre > .md-code-surface > :first-child:has(button) {
+  border-radius: var(--isdou-radius-md) var(--isdou-radius-md) 0 0;
+  border-bottom-color: var(--isdou-code-border) !important;
+  background-color: var(--isdou-code-header-bg);
+}
+
+[data-markdown-root] pre code {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+
+/* 右侧文件查看器代码行（file-viewer-root）细微调优 */
+.file-viewer-root .code-line {
+  font-family: var(--font-mono) !important;
+  font-size: 12.75px !important;
+}
+
+.file-viewer-root .code-line:not(.code-line-active):hover {
+  background-color: var(--isdou-sidebar-hover) !important;
+}
+
+/* ----------------------------------------------------------------------------
+ * 4. Markdown 表格（Linear 精密细边数据表）
+ * ---------------------------------------------------------------------------- */
+[data-markdown-root] .agy-md-table,
+[data-markdown-root] .md-table-frame {
+  border-radius: var(--isdou-radius-md) !important;
+  border: 1px solid var(--isdou-code-border) !important;
+  box-shadow: none !important;
+}
+
+[data-markdown-root] table.md-table-el th {
+  background-color: var(--isdou-code-header-bg) !important;
+  font-size: 12px !important;
+  font-weight: 550 !important;
+  color: var(--isdou-fg-secondary) !important;
+  border-color: var(--isdou-code-border) !important;
+  padding: 7px 12px !important;
+}
+
+[data-markdown-root] table.md-table-el td {
+  font-size: 13.25px !important;
+  border-color: var(--isdou-code-border) !important;
+  padding: 7px 12px !important;
+}
+
+/* ----------------------------------------------------------------------------
+ * 5. 工具调用折叠行、思考触发器与变更文件卡（Linear Activity Timeline 风格）
+ * ---------------------------------------------------------------------------- */
+
+/* 「已工作 Xm」与「思考过程」折叠按钮：从 16px 大字瘦身为 12.5px 内敛时间轴行 */
+button[data-testid="worked-for-collapsible"],
+button[data-testid="thinking-collapsible-trigger"],
+[data-testid="agent-loading"] {
+  min-height: 24px !important;
+  padding: 2px 7px !important;
+  border-radius: 5px !important;
+  font-family: var(--font-sans) !important;
+  font-size: 12.5px !important;
+  font-weight: 460 !important;
+  line-height: 1.4 !important;
+  letter-spacing: -0.008em !important;
+  font-variant-numeric: tabular-nums !important;
+  color: var(--isdou-fg-muted) !important;
+  box-shadow: none !important;
+  transition: background-color 100ms ease, color 100ms ease !important;
+}
+
+button[data-testid="worked-for-collapsible"] span,
+button[data-testid="thinking-collapsible-trigger"] span {
+  font-size: 12.5px !important;
+  color: inherit !important;
+}
+
+button[data-testid="worked-for-collapsible"] svg,
+button[data-testid="thinking-collapsible-trigger"] svg {
+  width: 13px !important;
+  height: 13px !important;
+  color: var(--isdou-fg-subtle) !important;
+}
+
+button[data-testid="worked-for-collapsible"]:hover,
+button[data-testid="thinking-collapsible-trigger"]:hover {
+  background-color: var(--isdou-sidebar-hover) !important;
+  color: var(--isdou-fg-primary) !important;
+}
+
+/* 步骤计数徽章（如 4/4 steps）：精致 11.5px 等宽微标签 */
+button[data-testid="step-plan-chip"] {
+  min-height: 20px !important;
+  height: 20px !important;
+  margin-left: 4px !important;
+  padding: 0 6px !important;
+  border-radius: 4px !important;
+  background-color: var(--isdou-chip-bg) !important;
+  border: 1px solid var(--isdou-chip-border) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  font-weight: 480 !important;
+  line-height: 1 !important;
+  font-variant-numeric: tabular-nums !important;
+  color: var(--isdou-fg-muted) !important;
+  transition: background-color 100ms ease, border-color 100ms ease, color 100ms ease !important;
+}
+
+button[data-testid="step-plan-chip"]:hover {
+  background-color: var(--isdou-chip-hover-bg) !important;
+  border-color: var(--isdou-chip-hover-border) !important;
+  color: var(--isdou-fg-primary) !important;
+}
+
+/* 展开后的工具步骤列表：左侧 Linear 1px 垂直时间轴线 + 紧凑字号 */
+[data-step-list="true"] > div > div:not(:first-child) {
+  margin-left: 11px !important;
+  padding-left: 11px !important;
+  border-left: 1px solid var(--isdou-sidebar-guide) !important;
+  font-size: 12.5px !important;
+}
+
+[data-step-list="true"] :is(button, summary):not([data-testid="worked-for-collapsible"]):not([data-testid="step-plan-chip"]) {
+  font-size: 12.5px !important;
+  border-radius: 5px !important;
+}
+
+/* 变更文件汇总卡片（Changed Files Card）与排队消息卡 */
+[data-testid="changed-files-card"],
+[data-testid="queued-messages-card"] {
+  border-radius: var(--isdou-radius-md) !important;
+  border: 1px solid var(--isdou-code-border) !important;
+  background-color: var(--isdou-code-bg) !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+[data-testid="changed-files-card-header"] {
+  background-color: var(--isdou-code-header-bg) !important;
+  border-bottom: 1px solid var(--isdou-code-border) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+}
+
+[data-testid="changed-files-card-review"] {
+  border-radius: 5px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+
+/* ----------------------------------------------------------------------------
+ * 6. 每轮对话尾部汇总（.ag-turn-metrics）与悬浮明细卡片（#ag-turn-metrics-tooltip）
+ * ---------------------------------------------------------------------------- */
+.ag-turn-metrics {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  margin-right: 8px !important;
+  padding: 1px 6px 1px 2px !important;
+  border-radius: 5px !important;
+  font-family: var(--font-sans) !important;
+  font-size: 11.5px !important;
+  font-weight: 450 !important;
+  line-height: 1.45 !important;
+  font-variant-numeric: tabular-nums !important;
+  color: var(--isdou-fg-muted) !important;
+  cursor: default !important;
+  user-select: text !important;
+  transition: background-color 110ms ease, color 110ms ease !important;
+}
+
+.ag-turn-metrics:hover {
+  background-color: var(--isdou-sidebar-hover) !important;
+  color: var(--isdou-fg-secondary) !important;
+}
+
+.ag-turn-metrics .ag-turn-label {
+  color: var(--isdou-fg-subtle) !important;
+}
+
+.ag-turn-metrics .ag-turn-model {
+  font-weight: 520 !important;
+  color: var(--isdou-fg-secondary) !important;
+}
+
+.ag-turn-metrics .ag-sep {
+  opacity: 0.55 !important;
+  padding: 0 2px !important;
+}
+
+#ag-turn-metrics-tooltip {
+  position: fixed !important;
+  z-index: 2147483000 !important;
+  min-width: 280px !important;
+  max-width: 390px !important;
+  padding: 10px 12px !important;
+  border-radius: var(--isdou-radius-md) !important;
+  border: 1px solid var(--isdou-composer-border) !important;
+  background-color: var(--isdou-composer-card) !important;
+  box-shadow: var(--isdou-popover-shadow) !important;
+  font-family: var(--font-sans) !important;
+  color: var(--isdou-fg-primary) !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transform: translateY(3px) !important;
+  pointer-events: none !important;
+  transition: opacity 120ms ease, transform 120ms ease, visibility 120ms ease !important;
+}
+
+#ag-turn-metrics-tooltip[data-visible="1"] {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateY(0) !important;
+  pointer-events: auto !important;
+}
+
+#ag-turn-metrics-tooltip .ag-tmt-hdr {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding-bottom: 7px !important;
+  margin-bottom: 7px !important;
+  border-bottom: 1px solid var(--isdou-composer-divider) !important;
+}
+
+#ag-turn-metrics-tooltip .ag-tmt-model {
+  font-size: 12px !important;
+  font-weight: 560 !important;
+  color: var(--isdou-fg-primary) !important;
+}
+
+#ag-turn-metrics-tooltip .ag-tmt-chip {
+  height: 18px !important;
+  padding: 0 6px !important;
+  border-radius: 4px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  border: 1px solid var(--isdou-chip-border) !important;
+  background-color: var(--isdou-chip-bg) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 10.5px !important;
+  color: var(--isdou-fg-muted) !important;
+}
+
+#ag-turn-metrics-tooltip .ag-tmt-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+}
+
+#ag-turn-metrics-tooltip .ag-tmt-row {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  font-size: 11.5px !important;
+}
+
+#ag-turn-metrics-tooltip .ag-tmt-lbl {
+  color: var(--isdou-fg-muted) !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+#ag-turn-metrics-tooltip .ag-tmt-val {
+  color: var(--isdou-fg-primary) !important;
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  text-align: right !important;
+}
+
+#ag-turn-metrics-tooltip .ag-tmt-nowrap {
+  white-space: nowrap !important;
+}
+
+#ag-turn-metrics-tooltip .ag-tmt-sub {
+  color: var(--isdou-fg-muted) !important;
+}
+
+#ag-turn-metrics-tooltip .ag-tmt-ctx-warn {
+  color: #D97706 !important;
+}
+
+#ag-turn-metrics-tooltip .ag-tmt-ctx-crit {
+  color: #DC2626 !important;
+}

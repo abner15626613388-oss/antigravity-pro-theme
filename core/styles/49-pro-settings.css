@@ -1,0 +1,436 @@
+/* ============================================================================
+ * 49-pro-settings.css — 内置可视化主题外观与模块设置工作台（⌥⇧T）
+ * 自包含样式，适配 Linear & Codex 四套预设
+ * ============================================================================ */
+
+#isdou-pro-settings-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 17, 21, 0.42);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  font-family: var(--font-sans, "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif);
+}
+
+#isdou-pro-settings-backdrop[hidden] {
+  display: none !important;
+}
+
+#isdou-pro-settings-modal {
+  width: min(560px, 100%);
+  max-height: min(84vh, 720px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--isdou-composer-border, #e2e5ea);
+  background: var(--isdou-composer-card, #ffffff);
+  color: var(--isdou-fg-primary, #16171a);
+  box-shadow: var(--isdou-popover-shadow, 0 18px 48px rgba(0, 0, 0, 0.22));
+  -webkit-font-smoothing: antialiased;
+}
+
+#isdou-pro-settings-modal * {
+  box-sizing: border-box;
+}
+
+#isdou-pro-settings-modal .ps-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--isdou-sidebar-divider, #ebebed);
+  flex-shrink: 0;
+}
+
+#isdou-pro-settings-modal .ps-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--isdou-accent-soft, rgba(94, 106, 210, 0.12));
+  color: var(--isdou-accent, #5e6ad2);
+  flex-shrink: 0;
+}
+
+#isdou-pro-settings-modal .ps-title-wrap {
+  min-width: 0;
+  flex: 1;
+}
+
+#isdou-pro-settings-modal .ps-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+#isdou-pro-settings-modal .ps-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--isdou-fg-primary, #16171a);
+}
+
+#isdou-pro-settings-modal .ps-ver {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--isdou-chip-bg, #f4f5f7);
+  border: 1px solid var(--isdou-chip-border, #e5e7ec);
+  color: var(--isdou-fg-muted, #656b75);
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+#isdou-pro-settings-modal .ps-subtitle {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: var(--isdou-fg-muted, #656b75);
+}
+
+#isdou-pro-settings-modal .ps-close {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--isdou-fg-muted, #656b75);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 110ms ease, color 110ms ease;
+}
+
+#isdou-pro-settings-modal .ps-close:hover {
+  background: var(--isdou-sidebar-hover, rgba(24, 24, 27, 0.05));
+  color: var(--isdou-fg-primary, #16171a);
+}
+
+#isdou-pro-settings-modal .ps-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#isdou-pro-settings-modal .ps-section {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+#isdou-pro-settings-modal .ps-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#isdou-pro-settings-modal .ps-sec-title {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--isdou-fg-primary, #16171a);
+  letter-spacing: -0.01em;
+}
+
+#isdou-pro-settings-modal .ps-sec-hint {
+  font-size: 11px;
+  color: var(--isdou-fg-muted, #656b75);
+}
+
+#isdou-pro-settings-modal .ps-link-btn {
+  border: none;
+  background: transparent;
+  color: var(--isdou-pill-fg, #5e6ad2);
+  font-size: 11px;
+  font-weight: 550;
+  padding: 2px 6px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 110ms ease;
+}
+
+#isdou-pro-settings-modal .ps-link-btn:hover {
+  background: var(--isdou-accent-soft, rgba(94, 106, 210, 0.12));
+}
+
+/* Visual preset cards */
+#isdou-pro-settings-modal .ps-preset-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+#isdou-pro-settings-modal .ps-preset-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 11px;
+  border-radius: 9px;
+  border: 1.5px solid var(--isdou-chip-border, #e5e7ec);
+  background: var(--isdou-chip-bg, #f6f7f9);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease, transform 120ms ease;
+}
+
+#isdou-pro-settings-modal .ps-preset-card:hover {
+  border-color: var(--isdou-composer-focus-border, #b8bec8);
+  background: var(--isdou-chip-hover-bg, #eceef2);
+}
+
+#isdou-pro-settings-modal .ps-preset-card.is-active {
+  border-color: var(--isdou-accent, #5e6ad2);
+  background: var(--isdou-accent-soft, rgba(94, 106, 210, 0.08));
+}
+
+#isdou-pro-settings-modal .ps-swatch-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  height: 30px;
+}
+
+#isdou-pro-settings-modal .ps-swatch {
+  border-radius: 5px;
+  display: flex;
+  overflow: hidden;
+  border: 1px solid rgba(128, 128, 128, 0.22);
+}
+
+#isdou-pro-settings-modal .ps-swatch-side {
+  width: 34%;
+  height: 100%;
+}
+
+#isdou-pro-settings-modal .ps-swatch-main {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 6px;
+}
+
+#isdou-pro-settings-modal .ps-swatch-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+#isdou-pro-settings-modal .ps-preset-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#isdou-pro-settings-modal .ps-preset-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--isdou-fg-primary, #16171a);
+}
+
+#isdou-pro-settings-modal .ps-preset-desc {
+  font-size: 11px;
+  color: var(--isdou-fg-muted, #656b75);
+  line-height: 1.35;
+}
+
+#isdou-pro-settings-modal .ps-check-pill {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--isdou-accent, #5e6ad2);
+  color: var(--primary-foreground, #ffffff);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* Segmented pills (quota styles & font sizes) */
+#isdou-pro-settings-modal .ps-sub-label {
+  font-size: 11px;
+  font-weight: 550;
+  color: var(--isdou-fg-secondary, #494e56);
+}
+
+#isdou-pro-settings-modal .ps-pill-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+#isdou-pro-settings-modal .ps-pill-btn {
+  padding: 6px 4px;
+  border-radius: 7px;
+  border: 1px solid var(--isdou-chip-border, #e5e7ec);
+  background: var(--isdou-chip-bg, #f6f7f9);
+  color: var(--isdou-fg-secondary, #494e56);
+  font-size: 11.5px;
+  font-weight: 550;
+  text-align: center;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 110ms ease, background-color 110ms ease, color 110ms ease;
+}
+
+#isdou-pro-settings-modal .ps-pill-btn:hover {
+  border-color: var(--isdou-composer-focus-border, #b8bec8);
+  color: var(--isdou-fg-primary, #16171a);
+}
+
+#isdou-pro-settings-modal .ps-pill-btn.is-active {
+  border-color: var(--isdou-accent, #5e6ad2);
+  background: var(--isdou-accent-soft, rgba(94, 106, 210, 0.14));
+  color: var(--isdou-pill-fg, #4854bd);
+  font-weight: 650;
+}
+
+#isdou-pro-settings-modal .ps-quota-controls.is-disabled {
+  opacity: 0.48;
+  pointer-events: none;
+}
+
+/* Feature module toggles */
+#isdou-pro-settings-modal .ps-mod-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+#isdou-pro-settings-modal .ps-mod-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--isdou-chip-border, #e5e7ec);
+  background: var(--isdou-chip-bg, #f6f7f9);
+  cursor: pointer;
+  transition: border-color 110ms ease, background-color 110ms ease;
+}
+
+#isdou-pro-settings-modal .ps-mod-item:hover {
+  border-color: var(--isdou-composer-focus-border, #b8bec8);
+  background: var(--isdou-chip-hover-bg, #eceef2);
+}
+
+#isdou-pro-settings-modal .ps-mod-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+#isdou-pro-settings-modal .ps-mod-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--isdou-fg-primary, #16171a);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#isdou-pro-settings-modal .ps-mod-desc {
+  font-size: 10.5px;
+  color: var(--isdou-fg-muted, #656b75);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Switch */
+#isdou-pro-settings-modal .ps-switch {
+  position: relative;
+  width: 30px;
+  height: 17px;
+  border-radius: 999px;
+  background: var(--iu-track, #d4d7de);
+  flex-shrink: 0;
+  transition: background-color 140ms ease;
+}
+
+#isdou-pro-settings-modal .ps-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+  transition: transform 140ms ease;
+}
+
+#isdou-pro-settings-modal .ps-switch.is-on {
+  background: var(--isdou-accent, #5e6ad2);
+}
+
+#isdou-pro-settings-modal .ps-switch.is-on::after {
+  transform: translateX(13px);
+  background: var(--primary-foreground, #ffffff);
+}
+
+/* Footer */
+#isdou-pro-settings-modal .ps-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 16px;
+  border-top: 1px solid var(--isdou-sidebar-divider, #ebebed);
+  flex-shrink: 0;
+}
+
+#isdou-pro-settings-modal .ps-foot-left,
+#isdou-pro-settings-modal .ps-foot-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#isdou-pro-settings-modal .ps-status {
+  font-size: 11px;
+  color: var(--isdou-fg-muted, #656b75);
+}
+
+#isdou-pro-settings-modal .ps-btn {
+  padding: 6px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--isdou-chip-border, #e5e7ec);
+  background: var(--isdou-chip-bg, #f6f7f9);
+  color: var(--isdou-fg-primary, #16171a);
+  font-size: 12px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background-color 110ms ease, border-color 110ms ease;
+}
+
+#isdou-pro-settings-modal .ps-btn:hover {
+  background: var(--isdou-chip-hover-bg, #eceef2);
+}
+
+#isdou-pro-settings-modal .ps-btn-primary {
+  border-color: var(--isdou-accent, #5e6ad2);
+  background: var(--isdou-accent, #5e6ad2);
+  color: var(--primary-foreground, #ffffff);
+}
+
+#isdou-pro-settings-modal .ps-btn-primary:hover {
+  background: var(--isdou-accent-hover, #4e5ac0);
+}

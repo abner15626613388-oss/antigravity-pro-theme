@@ -1,0 +1,19 @@
+{
+  "name": "antigravity-pro-theme",
+  "version": "1.0.0",
+  "description": "All-in-one Google Antigravity theme & workflow suite: Linear + Codex dual presets, live 5h/weekly sidebar quota card (6 styles), built-in visual settings UI, SkillDex, Worktree Cleaner, Conversation Fork & Chinese localization.",
+  "type": "module",
+  "author": "abner15626613388-oss",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/abner15626613388-oss/antigravity-pro-theme.git"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "check": "node -e \"import('node:fs').then(fs => { import('node:child_process').then(({execFileSync}) => { const walk = d => fs.existsSync(d) ? fs.readdirSync(d, {withFileTypes:true}).flatMap(e => e.isDirectory() ? walk(d+'/'+e.name) : (/\\.mjs$/.test(e.name) ? [d+'/'+e.name] : [])) : []; for (const f of ['install.mjs', ...walk('core')]) execFileSync(process.execPath, ['--check', f], {stdio:'inherit'}); const rt = fs.readdirSync('core/runtime').filter(n => n.endsWith('.js')).sort().map(n => fs.readFileSync('core/runtime/'+n, 'utf8')).join('\\n'); execFileSync(process.execPath, ['--input-type=commonjs', '--check'], {input: 'const __AG_BOOT_PAYLOAD__ = {};\\n' + rt, stdio:['pipe','inherit','inherit']}); }); })\"",
+    "test": "node --test tests/*.test.mjs"
+  }
+}
