@@ -28,6 +28,269 @@
       let lastSnapshot = '';
       const observedFooters = new Set();
       let footerRo = null;
+      let projPopoverEl = null;
+      let projAnchor = null;
+
+      const FOLDER_SVG =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg>';
+      const CHEVRON_SVG =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="m6 9 6 6 6-6"></path></svg>';
+
+      function getFiberOf(el) {
+        if (!el) return null;
+        const fk = Object.keys(el).find(
+          (k) => k.startsWith('__reactFiber$') || k.startsWith('__reactInternalInstance$')
+        );
+        return fk ? el[fk] : null;
+      }
+
+      function resolveProjectHandles() {
+        let store = null;
+        let pms = null;
+        let selectProjectFn = null;
+        const anchors = [
+          document.querySelector('[data-testid="sidebar-add-project-button"]'),
+          document.querySelector('[data-testid="project-header"]'),
+          document.querySelector('.bg-sidebar'),
+          document.getElementById('root')?.firstElementChild
+        ];
+        for (const el of anchors) {
+          let cur = getFiberOf(el);
+          for (let i = 0; cur && i < 85; i++, cur = cur.return) {
+            let dep = cur.dependencies?.firstContext;
+            while (dep) {
+              const mv = dep.memoizedValue;
+              if (mv && typeof mv === 'object') {
+                if (!store && mv.store && typeof mv.store.getState === 'function') store = mv.store;
+                if (!pms && mv.core?.projectManagementService) pms = mv.core.projectManagementService;
+              }
+              dep = dep.next;
+            }
+            if (!selectProjectFn && (cur.elementType?.name === 'Uvd' || cur.type?.name === 'Uvd')) {
+              let st = cur.memoizedState;
+              for (let g = 0; st && g < 140; g++, st = st.next) {
+                const val = st.memoizedState;
+                if (Array.isArray(val) && typeof val[0] === 'function') {
+                  const src = String(val[0]);
+                  if (src.length < 160 && /\(\{\s*project\s*:\s*[a-zA-Z_$][\w$]*\s*\}\)/.test(src)) {
+                    selectProjectFn = val[0];
+                    break;
+                  }
+                }
+              }
+            }
+            if (store && pms && selectProjectFn) break;
+          }
+          if (store && pms && selectProjectFn) break;
+        }
+        return { store, pms, selectProjectFn };
+      }
+
+      function readComposerProjects() {
+        const { store, pms, selectProjectFn } = resolveProjectHandles();
+        const items = [];
+        const seen = new Set();
+        const rppMap = pms?.richProjectsProvider?.getState?.();
+        if (rppMap instanceof Map) {
+          for (const entry of rppMap.values()) {
+            const p = entry?.project;
+            if (!p || !p.id || seen.has(p.id)) continue;
+            seen.add(p.id);
+            items.push({ id: p.id, name: p.name || p.id });
+          }
+        }
+        if (items.length === 0) {
+          const raw = store?.getState?.()?.sidebarProjects?.projects;
+          const list = Array.isArray(raw) ? raw : raw && typeof raw === 'object' ? Object.values(raw) : [];
+          for (const p of list) {
+            if (!p || !p.id || seen.has(p.id)) continue;
+            seen.add(p.id);
+            items.push({ id: p.id, name: p.name || p.id });
+          }
+        }
+        if (items.length === 0) {
+          document.querySelectorAll('[data-testid="project-header"]').forEach((hdr) => {
+            const name = hdr.getAttribute('data-project-label') || hdr.querySelector('.truncate')?.textContent?.trim() || '';
+            const id = hdr.closest('[data-sidebar-section-drop-id]')?.getAttribute('data-sidebar-section-drop-id') || name;
+            if (name && !seen.has(id)) {
+              seen.add(id);
+              items.push({ id, name });
+            }
+          });
+        }
+        return { items, store, selectProjectFn };
+      }
+
+      function resolveActiveProjectName(footer, store, items) {
+        const composerRoot = footer.closest('.surface-composer, [id="antigravity.agentSidePanelInputBox"]');
+        const nativeSel = composerRoot?.querySelector(SELECTORS.branchPillInBox) || null;
+        if (nativeSel && !nativeSel.classList.contains('isdou-composer-proj-btn')) {
+          const txt = String(nativeSel.innerText || nativeSel.textContent || '').replace(/\s+/g, ' ').trim();
+          return {
+            nativeSel,
+            name: !txt || /^select project$/i.test(txt) ? '选择项目' : txt,
+            isSelected: Boolean(txt && !/^(?:select project|选择项目|outside of project|项目外)$/i.test(txt))
+          };
+        }
+        const m = String(window.location?.pathname || '').match(/\/c\/([^/?#]+)/);
+        const cid = m ? m[1] : '';
+        if (cid && store) {
+          const sum = store.getState?.()?.trajectorySummaries?.summaries?.[cid];
+          const pid = sum?.projectId || sum?.trajectoryMetadata?.projectId || '';
+          if (pid && pid !== 'outside-of-project' && pid !== 'standalone') {
+            const hit = items.find((p) => p.id === pid);
+            if (hit) return { nativeSel: null, id: hit.id, name: hit.name, isSelected: true };
+          }
+        }
+        const crumbs = document.querySelectorAll('[data-main-content-header="true"] [data-testid="breadcrumb-segment"]');
+        if (crumbs.length >= 2) {
+          const first = String(crumbs[0].textContent || '').trim();
+          if (first && !/^(?:outside of project|项目外|antigravity)$/i.test(first)) {
+            const hit = items.find((p) => p.name === first);
+            return { nativeSel: null, id: hit?.id || '', name: first, isSelected: true };
+          }
+        }
+        return { nativeSel: null, id: '', name: '选择项目', isSelected: false };
+      }
+
+      function closeProjPopover() {
+        if (projAnchor) projAnchor.setAttribute('aria-expanded', 'false');
+        projAnchor = null;
+        if (projPopoverEl) projPopoverEl.hidden = true;
+      }
+
+      function positionProjPopover() {
+        if (!projAnchor || !projPopoverEl || projPopoverEl.hidden) return;
+        if (!projAnchor.isConnected || !projAnchor.getClientRects().length) {
+          closeProjPopover();
+          return;
+        }
+        const box = projAnchor.getBoundingClientRect();
+        const W = document.documentElement.clientWidth;
+        const H = document.documentElement.clientHeight;
+        const edge = 8;
+        const gap = 6;
+        const width = projPopoverEl.offsetWidth || 260;
+        const height = projPopoverEl.offsetHeight || 220;
+        const left = Math.max(edge, Math.min(box.left, W - width - edge));
+        const top = box.top - gap - height >= edge ? box.top - gap - height : Math.min(H - height - edge, box.bottom + gap);
+        projPopoverEl.style.left = Math.round(left) + 'px';
+        projPopoverEl.style.top = Math.round(Math.max(edge, top)) + 'px';
+      }
+
+      function selectProjectById(projectId, projectName, selectProjectFn) {
+        closeProjPopover();
+        window.__isdouHiddenProjects?.unhideProject?.(projectId);
+        if (typeof selectProjectFn === 'function') {
+          try {
+            selectProjectFn(projectId);
+            return;
+          } catch {}
+        }
+        const headers = document.querySelectorAll('[data-testid="project-header"]');
+        for (const el of headers) {
+          const lbl = el.getAttribute('data-project-label') || el.querySelector('.truncate')?.textContent?.trim();
+          if (lbl === projectName) {
+            el.click();
+            el.scrollIntoView({ block: 'nearest' });
+            return;
+          }
+        }
+      }
+
+      function openProjPopover(btn, footer) {
+        const { items, store, selectProjectFn } = readComposerProjects();
+        const active = resolveActiveProjectName(footer, store, items);
+        if (active.nativeSel && active.nativeSel.getClientRects().length) {
+          closeProjPopover();
+          active.nativeSel.click();
+          return;
+        }
+        if (!projPopoverEl?.isConnected) {
+          projPopoverEl = document.createElement('div');
+          projPopoverEl.id = 'isdou-proj-picker-popover';
+          projPopoverEl.setAttribute('data-ag-i18n-exclude', 'true');
+          projPopoverEl.setAttribute('role', 'menu');
+          projPopoverEl.hidden = true;
+          document.body.appendChild(projPopoverEl);
+        }
+        if (projAnchor === btn && !projPopoverEl.hidden) {
+          closeProjPopover();
+          return;
+        }
+        if (projAnchor && projAnchor !== btn) projAnchor.setAttribute('aria-expanded', 'false');
+        projAnchor = btn;
+        btn.setAttribute('aria-expanded', 'true');
+
+        const listHtml = items.length
+          ? items
+              .map((p) => {
+                const isAct = (active.id && p.id === active.id) || (active.isSelected && p.name === active.name);
+                return (
+                  `<button type="button" class="ipp-item${isAct ? ' is-active' : ''}" data-ipp-id="${escapeHtml(p.id)}" data-ipp-name="${escapeHtml(p.name)}">` +
+                  `<span class="ipp-name">${escapeHtml(p.name)}</span>` +
+                  (isAct ? '<span class="ipp-check">✓</span>' : '') +
+                  `</button>`
+                );
+              })
+              .join('')
+          : '<div class="ipp-empty">暂无已添加项目，点击下方打开文件夹</div>';
+
+        projPopoverEl.innerHTML =
+          `<div class="ipp-head">选择项目工作区</div>` +
+          `<div class="ipp-list">${listHtml}</div>` +
+          `<div class="ipp-foot"><button type="button" class="ipp-item ipp-add" data-ipp-add="1">+ 打开本地项目文件夹…</button></div>`;
+
+        projPopoverEl.onclick = (ev) => {
+          const item = ev.target.closest('button');
+          if (!item) return;
+          if (item.getAttribute('data-ipp-add') === '1') {
+            closeProjPopover();
+            document.querySelector('[data-testid="sidebar-add-project-button"]')?.click();
+            return;
+          }
+          const pid = item.getAttribute('data-ipp-id');
+          const pname = item.getAttribute('data-ipp-name');
+          if (pid) selectProjectById(pid, pname, selectProjectFn);
+        };
+
+        projPopoverEl.hidden = false;
+        positionProjPopover();
+      }
+
+      function syncProjectPicker(footer, leftGroup) {
+        if (!footer || !leftGroup) return;
+        if (footer.closest('[data-testid="side-question-tab-content"]')) {
+          leftGroup.querySelector(':scope > .isdou-composer-proj-btn')?.remove();
+          return;
+        }
+        const { items, store } = readComposerProjects();
+        const active = resolveActiveProjectName(footer, store, items);
+        let btn = leftGroup.querySelector(':scope > .isdou-composer-proj-btn');
+        if (!btn) {
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'isdou-composer-proj-btn';
+          btn.setAttribute('data-ag-i18n-exclude', 'true');
+          btn.setAttribute('aria-haspopup', 'menu');
+          btn.setAttribute('aria-expanded', 'false');
+          btn.addEventListener('click', (ev) => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            openProjPopover(btn, footer);
+          });
+          leftGroup.appendChild(btn);
+        }
+        const label = active.name || '选择项目';
+        const sig = `${label}|${active.isSelected ? 1 : 0}`;
+        if (btn.dataset.projSig !== sig) {
+          btn.dataset.projSig = sig;
+          btn.title = active.isSelected ? `当前项目：${label}（点击切换项目）` : '选择项目工作区';
+          btn.innerHTML = `${FOLDER_SVG}<span class="isdou-proj-label">${escapeHtml(label)}</span>${CHEVRON_SVG}`;
+        }
+      }
 
       function escapeHtml(str) {
         return String(str ?? '')
@@ -769,6 +1032,10 @@
           modelSlot = modelSlot.parentElement;
         }
         const anchorNode = modelSlot && modelSlot.parentElement === leftGroup ? modelSlot : modelBtn;
+        if (anchorNode && anchorNode.getAttribute('data-isdou-model-slot') !== '1') {
+          anchorNode.setAttribute('data-isdou-model-slot', '1');
+        }
+        syncProjectPicker(footer, leftGroup);
 
         // 1. 外置 Thinking Effort 控制器（宽屏平铺全档位 / 窄屏自动收为紧凑单钮点击循环切档）
         let segEl = footer.querySelector('.isdou-effort-seg');
@@ -883,8 +1150,12 @@
       }
 
       function onDocPointerDown(e) {
-        if (popoverEl?.contains(e.target) || e.target.closest?.('.isdou-usage-badge')) return;
-        hidePopover();
+        if (!popoverEl?.contains(e.target) && !e.target.closest?.('.isdou-usage-badge')) {
+          hidePopover();
+        }
+        if (!projPopoverEl?.contains(e.target) && !e.target.closest?.('.isdou-composer-proj-btn')) {
+          closeProjPopover();
+        }
       }
 
       function onDocFocusIn(e) {
@@ -892,6 +1163,12 @@
       }
 
       function onDocKeyDown(e) {
+        if (projAnchor && e.key === 'Escape') {
+          closeProjPopover();
+          e.preventDefault();
+          e.stopPropagation();
+          return;
+        }
         if (!anchor) return;
         if (e.key === 'Escape') {
           const restore = popoverEl.contains(document.activeElement);
@@ -950,8 +1227,10 @@
         document.removeEventListener('pointerdown', onDocPointerDown, true);
         document.removeEventListener('keydown', onDocKeyDown, true);
         window.removeEventListener('isdou:account-switched', onAccountSwitched);
-        document.querySelectorAll('.isdou-effort-seg, .isdou-usage-controls').forEach((el) => el.remove());
+        document.querySelectorAll('.isdou-effort-seg, .isdou-usage-controls, .isdou-composer-proj-btn').forEach((el) => el.remove());
+        document.querySelectorAll('[data-isdou-model-slot]').forEach((el) => el.removeAttribute('data-isdou-model-slot'));
         if (popoverEl) popoverEl.remove();
+        if (projPopoverEl) projPopoverEl.remove();
         document.querySelectorAll('[data-testid="model-selector-trigger"]').forEach((btn) => {
           tidyModelTriggerLabel(btn, false, '', true);
         });

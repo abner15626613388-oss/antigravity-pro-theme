@@ -119,11 +119,166 @@ body[data-agy-theme] .surface-composer > .surface-composer-card,
   overflow: hidden !important;
 }
 
-/* 模型槽位：允许在极窄宽度下安全截断，绝不溢出撞上右侧或档位条 */
+/* 模型槽位居右（紧邻推理强度档位与右侧上下文/发送区），极窄宽度下安全截断 */
+.agy-composer-footer > div:first-child > [data-isdou-model-slot="1"],
 .agy-composer-footer > div:first-child > div:has([data-testid="model-selector-trigger"]) {
   min-width: 0 !important;
   flex: 0 1 auto !important;
   overflow: hidden !important;
+  margin-left: auto !important;
+  order: 90 !important;
+}
+
+.agy-composer-footer > div:first-child > .isdou-effort-seg {
+  order: 91 !important;
+}
+
+/* 对话框内置 Codex 风格项目选择器 */
+.agy-composer-footer button.isdou-composer-proj-btn {
+  order: 5 !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 148px !important;
+  height: 24px !important;
+  padding: 0 7px !important;
+  gap: 5px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  flex: 0 1 auto !important;
+  border-radius: 5px !important;
+  border: 1px solid var(--isdou-chip-border) !important;
+  background-color: var(--isdou-chip-bg) !important;
+  color: var(--isdou-fg-secondary) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  cursor: pointer !important;
+  transition: background-color 100ms ease, border-color 100ms ease, color 100ms ease !important;
+}
+
+.agy-composer-footer[data-isdou-density="compact"] button.isdou-composer-proj-btn,
+.agy-composer-footer[data-isdou-density="ultra"] button.isdou-composer-proj-btn {
+  max-width: 96px !important;
+  padding: 0 6px !important;
+}
+
+.agy-composer-footer button.isdou-composer-proj-btn:is(:hover, [aria-expanded="true"]) {
+  background-color: var(--isdou-chip-hover-bg) !important;
+  border-color: var(--isdou-chip-hover-border) !important;
+  color: var(--isdou-fg-primary) !important;
+}
+
+.agy-composer-footer button.isdou-composer-proj-btn .isdou-proj-label {
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.agy-composer-footer button.isdou-composer-proj-btn svg {
+  width: 12.5px !important;
+  height: 12.5px !important;
+  flex-shrink: 0 !important;
+  color: var(--isdou-fg-muted) !important;
+}
+
+#isdou-proj-picker-popover {
+  box-sizing: border-box;
+  position: fixed;
+  z-index: 2147483020;
+  width: min(260px, calc(100vw - 16px));
+  max-height: min(320px, calc(100vh - 24px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--isdou-composer-border) !important;
+  border-radius: var(--isdou-radius-md) !important;
+  background: var(--isdou-composer-card) !important;
+  box-shadow: var(--isdou-popover-shadow) !important;
+  color: var(--isdou-fg-primary) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 12.5px !important;
+}
+
+#isdou-proj-picker-popover[hidden] {
+  display: none !important;
+}
+
+#isdou-proj-picker-popover .ipp-head {
+  padding: 8px 11px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--isdou-fg-muted);
+  border-bottom: 1px solid var(--isdou-composer-divider);
+}
+
+#isdou-proj-picker-popover .ipp-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#isdou-proj-picker-popover .ipp-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--isdou-fg-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 100ms ease;
+}
+
+#isdou-proj-picker-popover .ipp-item:hover {
+  background: var(--isdou-sidebar-hover);
+}
+
+#isdou-proj-picker-popover .ipp-item.is-active {
+  background: var(--isdou-accent-soft);
+  color: var(--isdou-pill-fg);
+  font-weight: 600;
+}
+
+#isdou-proj-picker-popover .ipp-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#isdou-proj-picker-popover .ipp-check {
+  font-size: 11px;
+  opacity: 0.9;
+  flex-shrink: 0;
+}
+
+#isdou-proj-picker-popover .ipp-empty {
+  padding: 12px 10px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--isdou-fg-muted);
+}
+
+#isdou-proj-picker-popover .ipp-foot {
+  padding: 5px;
+  border-top: 1px solid var(--isdou-composer-divider);
+}
+
+#isdou-proj-picker-popover .ipp-add {
+  color: var(--isdou-fg-secondary);
+  font-weight: 500;
 }
 
 .agy-composer-footer > div:last-child {
@@ -271,8 +426,8 @@ button[data-testid="model-selector-trigger"] [data-isdou-effort-hidden="true"] {
 }
 
 html[data-ag-theme-mode="dark"] .agy-composer-footer .isdou-effort-seg button.isdou-effort-btn[data-active="true"] {
-  background-color: rgba(94, 106, 210, 0.22) !important;
-  color: #A5AEFF !important;
+  background-color: var(--isdou-accent-soft) !important;
+  color: var(--isdou-pill-fg) !important;
   box-shadow: none !important;
 }
 
@@ -505,7 +660,7 @@ html[data-ag-theme-mode="dark"] .agy-composer-footer .isdou-effort-seg button.is
 }
 
 /* 纯图标辅助按钮（添加上下文 +、语音输入、开启语音模式）：统一 24×24px 5px 圆角防挤压 */
-.agy-composer-footer button:not([data-testid="model-selector-trigger"]):not([data-testid="permissions-selector-trigger"]):not([data-testid="send-button"]):not(.agy-send-button):not([data-testid="input-cancel-button"]):not([data-testid="voice-live-pill"]):not(.isdou-effort-btn):not(.isdou-usage-badge) {
+.agy-composer-footer button:not([data-testid="model-selector-trigger"]):not([data-testid="permissions-selector-trigger"]):not([data-testid="send-button"]):not([data-testid="input-send-button"]):not(.agy-send-button):not([data-testid="input-cancel-button"]):not([data-testid="voice-live-pill"]):not(.isdou-effort-btn):not(.isdou-usage-badge):not(.isdou-composer-proj-btn) {
   width: 24px !important;
   height: 24px !important;
   min-width: 24px !important;
@@ -521,12 +676,12 @@ html[data-ag-theme-mode="dark"] .agy-composer-footer .isdou-effort-seg button.is
   transition: background-color 100ms ease, color 100ms ease !important;
 }
 
-.agy-composer-footer button:not([data-testid="model-selector-trigger"]):not([data-testid="permissions-selector-trigger"]):not([data-testid="send-button"]):not(.agy-send-button):not([data-testid="input-cancel-button"]):not([data-testid="voice-live-pill"]):not(.isdou-effort-btn):not(.isdou-usage-badge):hover:not(:disabled) {
+.agy-composer-footer button:not([data-testid="model-selector-trigger"]):not([data-testid="permissions-selector-trigger"]):not([data-testid="send-button"]):not([data-testid="input-send-button"]):not(.agy-send-button):not([data-testid="input-cancel-button"]):not([data-testid="voice-live-pill"]):not(.isdou-effort-btn):not(.isdou-usage-badge):not(.isdou-composer-proj-btn):hover:not(:disabled) {
   background-color: var(--isdou-sidebar-hover) !important;
   color: var(--isdou-fg-primary) !important;
 }
 
-.agy-composer-footer button:not([data-testid="model-selector-trigger"]):not([data-testid="permissions-selector-trigger"]):not(.isdou-usage-badge) svg {
+.agy-composer-footer button:not([data-testid="model-selector-trigger"]):not([data-testid="permissions-selector-trigger"]):not(.isdou-usage-badge):not(.isdou-composer-proj-btn) svg {
   width: 15px !important;
   height: 15px !important;
 }
@@ -538,31 +693,47 @@ html[data-ag-theme-mode="dark"] .agy-composer-footer .isdou-effort-seg button.is
   border-radius: var(--isdou-radius-sm) !important;
 }
 
-/* 主发送按钮（Linear 靛紫蓝 6px 小方钮）与禁用空状态 */
-#antigravity\.agentSidePanelInputBox :is(button[data-testid="send-button"], .agy-send-button) {
+/* 主发送按钮（四套预设自适应高对比背景与图标色）与禁用空状态 */
+:is(#antigravity\.agentSidePanelInputBox, .surface-composer, .agy-composer-footer) :is(button[data-testid="send-button"], button[data-testid="input-send-button"], .agy-send-button) {
   width: 26px !important;
   height: 26px !important;
+  min-width: 26px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   border-radius: var(--isdou-radius-sm) !important;
   box-shadow: none !important;
-  transition: background-color 110ms ease, border-color 110ms ease, opacity 110ms ease !important;
+  transition: background-color 110ms ease, border-color 110ms ease, color 110ms ease, opacity 110ms ease !important;
 }
 
-#antigravity\.agentSidePanelInputBox :is(button[data-testid="send-button"], .agy-send-button):not(:disabled) {
-  background-color: var(--isdou-accent) !important;
-  border: 1px solid var(--isdou-accent) !important;
-  color: #FFFFFF !important;
+:is(#antigravity\.agentSidePanelInputBox, .surface-composer, .agy-composer-footer) :is(button[data-testid="send-button"], button[data-testid="input-send-button"], .agy-send-button):not(:disabled):not([aria-disabled="true"]) {
+  background-color: var(--isdou-send-bg, var(--isdou-accent)) !important;
+  border: 1px solid var(--isdou-send-bg, var(--isdou-accent)) !important;
+  color: var(--isdou-send-fg, #FFFFFF) !important;
+  opacity: 1 !important;
 }
 
-#antigravity\.agentSidePanelInputBox :is(button[data-testid="send-button"], .agy-send-button):not(:disabled):hover {
-  background-color: var(--isdou-accent-hover) !important;
-  border-color: var(--isdou-accent-hover) !important;
+:is(#antigravity\.agentSidePanelInputBox, .surface-composer, .agy-composer-footer) :is(button[data-testid="send-button"], button[data-testid="input-send-button"], .agy-send-button):not(:disabled):not([aria-disabled="true"]) :is(svg, path, polyline, line, span) {
+  color: var(--isdou-send-fg, #FFFFFF) !important;
+  opacity: 1 !important;
 }
 
-#antigravity\.agentSidePanelInputBox :is(button[data-testid="send-button"], .agy-send-button):disabled {
+:is(#antigravity\.agentSidePanelInputBox, .surface-composer, .agy-composer-footer) :is(button[data-testid="send-button"], button[data-testid="input-send-button"], .agy-send-button):not(:disabled):not([aria-disabled="true"]):hover {
+  background-color: var(--isdou-send-hover-bg, var(--isdou-accent-hover)) !important;
+  border-color: var(--isdou-send-hover-bg, var(--isdou-accent-hover)) !important;
+}
+
+:is(#antigravity\.agentSidePanelInputBox, .surface-composer, .agy-composer-footer) :is(button[data-testid="send-button"], button[data-testid="input-send-button"], .agy-send-button):is(:disabled, [aria-disabled="true"]) {
   background-color: var(--isdou-chip-bg) !important;
   border: 1px solid var(--isdou-chip-border) !important;
-  color: var(--isdou-fg-subtle) !important;
-  opacity: 0.75 !important;
+  color: var(--isdou-fg-muted) !important;
+  opacity: 0.85 !important;
+}
+
+:is(#antigravity\.agentSidePanelInputBox, .surface-composer, .agy-composer-footer) :is(button[data-testid="send-button"], button[data-testid="input-send-button"], .agy-send-button):is(:disabled, [aria-disabled="true"]) :is(svg, path, polyline, line, span) {
+  color: var(--isdou-fg-muted) !important;
+  opacity: 1 !important;
 }
 
 /* 取消生成按钮（6px 石板灰小方钮） */

@@ -1,7 +1,7 @@
 {
   "name": "antigravity-pro-theme",
-  "version": "1.0.0",
-  "programHash": "fb0e5dc6f73dc9ae432a8b5c711d291252ab7837a194b45b59838ea0e6c696b7",
+  "version": "1.0.1",
+  "programHash": "96f9f46def78232eacb0217238844d7d0312bfe2e9bb3ed218ee11ac891ace00",
   "minNodeVersion": "22.13.0",
   "fullMetricsNodeVersion": "22.13.0",
   "files": {
@@ -86,8 +86,8 @@
       "bytes": 18517
     },
     "runtime/00-head.js": {
-      "sha256": "4c2de19d722df22e4a1482f67145f09330f2f5ad405859143bfaca6b452846b5",
-      "bytes": 15188
+      "sha256": "85f9da8087b3db4eadd5bf5ebd34dbf4efd590d9e0d4cb6f836ddb8835bddeec",
+      "bytes": 15242
     },
     "runtime/10-guards.js": {
       "sha256": "f4aedd3e4c615f638fe213c3c9304e51467dd6eceb4ae57b7085db47f6155087",
@@ -138,8 +138,8 @@
       "bytes": 23895
     },
     "runtime/65-composer-bar.js": {
-      "sha256": "e93cf7400964b0f5a260511b712a7937130bd8aa218812475be855f7b12cbdd7",
-      "bytes": 44235
+      "sha256": "47703c0d12d1c3ccd00d52ba931c110cc774108caf122c5c7be529f3b62a43f3",
+      "bytes": 57018
     },
     "runtime/68-conversation-fork.js": {
       "sha256": "106bf9b73f6dd1f4ea5651305a6659ff12e8b9aacdc8a3e58bbee4b2c069835c",
@@ -170,8 +170,8 @@
       "bytes": 7088
     },
     "styles/00-tokens.css": {
-      "sha256": "21a1b9121414b926612e69c4a8069fc1284ec5bf0fb540be3b1951784e27df6e",
-      "bytes": 11128
+      "sha256": "4b62d24eaa2d4ce8450a9d9e9df550a711b04329167177ca7e4dbbda3006a11b",
+      "bytes": 11488
     },
     "styles/10-sidebar.css": {
       "sha256": "f2054673791eaffb3837d565e6acccfbc01334b009613e719d8453cb58c8cecc",
@@ -186,8 +186,8 @@
       "bytes": 16450
     },
     "styles/30-composer.css": {
-      "sha256": "236fb39dbaa8d952a6c930c743cae115c3a39ac339b4ab5ca197ef4de469bcae",
-      "bytes": 25739
+      "sha256": "1a10c9114210c9b142a964d93cc6a4cf84cb1b332d47acbd11407d2bda604d21",
+      "bytes": 31535
     },
     "styles/35-sidebar-quota.css": {
       "sha256": "d975a2482dfd839f44d6e08f8d5f4d0d0c93d19cd4be3332f3f8a2e3448d9dcc",

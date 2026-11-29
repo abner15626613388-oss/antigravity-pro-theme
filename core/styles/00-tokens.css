@@ -30,6 +30,9 @@ html:not([data-ag-theme-mode="dark"]) body:not(.dark) {
   --isdou-accent: #5E6AD2;
   --isdou-accent-hover: #4E5AC0;
   --isdou-accent-soft: rgba(94, 106, 210, 0.12);
+  --isdou-send-bg: #5E6AD2;
+  --isdou-send-hover-bg: #4E5AC0;
+  --isdou-send-fg: #FFFFFF;
 
   --isdou-canvas-bg: #FFFFFF;
   --isdou-sidebar-bg: #FAFAFA;
@@ -125,6 +128,9 @@ body.theme-dark {
   --isdou-accent: #5E6AD2;
   --isdou-accent-hover: #6E7AE2;
   --isdou-accent-soft: rgba(94, 106, 210, 0.22);
+  --isdou-send-bg: #5E6AD2;
+  --isdou-send-hover-bg: #6E7AE2;
+  --isdou-send-fg: #FFFFFF;
 
   --isdou-canvas-bg: #0E0E11;
   --isdou-sidebar-bg: #0B0B0D;
@@ -216,6 +222,9 @@ html[data-ag-preset="codex-light"] body {
   --isdou-accent: #18181B;
   --isdou-accent-hover: #2E2E34;
   --isdou-accent-soft: rgba(24, 24, 27, 0.08);
+  --isdou-send-bg: #18181B;
+  --isdou-send-hover-bg: #2E2E34;
+  --isdou-send-fg: #FFFFFF;
   --isdou-pill-bg: rgba(24, 24, 27, 0.06);
   --isdou-pill-hover-bg: rgba(24, 24, 27, 0.11);
   --isdou-pill-fg: #18181B;
@@ -252,6 +261,9 @@ html[data-ag-preset="codex-dark"] body {
   --isdou-accent: #ECECEF;
   --isdou-accent-hover: #FFFFFF;
   --isdou-accent-soft: rgba(236, 236, 239, 0.14);
+  --isdou-send-bg: #ECECEF;
+  --isdou-send-hover-bg: #FFFFFF;
+  --isdou-send-fg: #141417;
   --isdou-pill-bg: rgba(236, 236, 239, 0.12);
   --isdou-pill-hover-bg: rgba(236, 236, 239, 0.19);
   --isdou-pill-fg: #ECECEF;
